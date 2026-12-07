@@ -81,6 +81,7 @@
   var FLOOR_FRICTION = 0.86;
   var STOP_VY = 150;
   var DRAG_THRESHOLD = 6;
+  var ACT_FALLBACK_MS = 12000;  // ended 未触发（加载失败/解码卡住）时的兜底时长，素材约 10 秒
 
   /* 碎碎念：带图的走表情包，没图的就是纯文字 */
   var LINES = [
@@ -381,7 +382,7 @@
         settle();
       });
     }
-    actTimer = window.setTimeout(settle, ms || DEFAULT_CLIP_MS[name] || 2600);
+    actTimer = window.setTimeout(settle, ms || ACT_FALLBACK_MS);
   }
 
   function returnToIdle() {
